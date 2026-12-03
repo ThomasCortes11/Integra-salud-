@@ -140,6 +140,11 @@
       <symbol id="i-compare" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></g></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></g></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g></symbol>
+      <symbol id="i-laptop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></g></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></g></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></g></symbol>
+      <symbol id="i-scale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></g></symbol>
       <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></g></symbol>
     </svg>
 
@@ -208,10 +213,10 @@
                 </div>
               </div>
               <div class="chat-body">
-                <p class="msg in">Hola 👋 Somos 4 en casa y queremos medicina prepagada, pero no sé cuál nos conviene.</p>
+                <p class="msg in">Hola, somos 4 en casa y queremos medicina prepagada, pero no sé cuál nos conviene.</p>
                 <p class="msg out">¡Hola! Con gusto te ayudo. ¿Qué edades tienen y en qué EPS están hoy?</p>
                 <p class="msg in">32, 30 y dos niños de 5 y 8. Estamos en Famisanar.</p>
-                <p class="msg out">Perfecto. Te comparo 3 opciones con coberturas y valor mensual, y te explico qué revisar antes de firmar ✅</p>
+                <p class="msg out">Perfecto. Te comparo 3 opciones con coberturas y valor mensual, y te explico qué revisar antes de firmar.</p>
               </div>
             </div>
             <div class="float-badge badge-a"><svg class="icon" aria-hidden="true"><use href="#i-compare" /></svg> Comparamos por ti</div>
@@ -256,21 +261,21 @@
             <fieldset class="quiz-step is-active" data-step="1">
               <legend><span class="step-num">1 de 3</span> ¿Para quién es la asesoría?</legend>
               <div class="options">
-                <label class="option"><input type="radio" name="para" value="Para mí" required /><span>🙋 Para mí</span></label>
-                <label class="option"><input type="radio" name="para" value="Para mi familia" /><span>👨‍👩‍👧 Mi familia</span></label>
-                <label class="option"><input type="radio" name="para" value="Soy independiente" /><span>💻 Soy independiente</span></label>
-                <label class="option"><input type="radio" name="para" value="Para mi empresa" /><span>🏢 Mi empresa</span></label>
+                <label class="option"><input type="radio" name="para" value="Para mí" required /><span><i class="opt-ico"><svg class="icon" aria-hidden="true"><use href="#i-user" /></svg></i>Para mí</span></label>
+                <label class="option"><input type="radio" name="para" value="Para mi familia" /><span><i class="opt-ico"><svg class="icon" aria-hidden="true"><use href="#i-family" /></svg></i>Mi familia</span></label>
+                <label class="option"><input type="radio" name="para" value="Soy independiente" /><span><i class="opt-ico"><svg class="icon" aria-hidden="true"><use href="#i-laptop" /></svg></i>Soy independiente</span></label>
+                <label class="option"><input type="radio" name="para" value="Para mi empresa" /><span><i class="opt-ico"><svg class="icon" aria-hidden="true"><use href="#i-building" /></svg></i>Mi empresa</span></label>
               </div>
             </fieldset>
 
             <fieldset class="quiz-step" data-step="2">
               <legend><span class="step-num">2 de 3</span> ¿Qué estás buscando?</legend>
               <div class="options">
-                <label class="option"><input type="radio" name="busca" value="Medicina prepagada" required /><span>🏥 Medicina prepagada</span></label>
-                <label class="option"><input type="radio" name="busca" value="Plan complementario" /><span>➕ Plan complementario</span></label>
-                <label class="option"><input type="radio" name="busca" value="Afiliarme o cambiarme de EPS" /><span>🩺 Afiliación o cambio de EPS</span></label>
-                <label class="option"><input type="radio" name="busca" value="ARL" /><span>🛡️ ARL</span></label>
-                <label class="option option-wide"><input type="radio" name="busca" value="No estoy seguro, quiero que me orienten" /><span>🤔 No estoy seguro, oriéntame</span></label>
+                <label class="option"><input type="radio" name="busca" value="Medicina prepagada" required /><span><i class="opt-ico"><svg class="icon" aria-hidden="true"><use href="#i-hospital" /></svg></i>Medicina prepagada</span></label>
+                <label class="option"><input type="radio" name="busca" value="Plan complementario" /><span><i class="opt-ico"><svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg></i>Plan complementario</span></label>
+                <label class="option"><input type="radio" name="busca" value="Afiliarme o cambiarme de EPS" /><span><i class="opt-ico"><svg class="icon" aria-hidden="true"><use href="#i-steth" /></svg></i>Afiliación o cambio de EPS</span></label>
+                <label class="option"><input type="radio" name="busca" value="ARL" /><span><i class="opt-ico"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></i>ARL</span></label>
+                <label class="option option-wide"><input type="radio" name="busca" value="No estoy seguro, quiero que me orienten" /><span><i class="opt-ico"><svg class="icon" aria-hidden="true"><use href="#i-help" /></svg></i>No estoy seguro, oriéntame</span></label>
               </div>
             </fieldset>
 
@@ -286,7 +291,7 @@
               </label>
               <label class="consent">
                 <input type="checkbox" name="acepto" required />
-                <span>Acepto el <a href="politica-de-privacidad.html" target="_blank" rel="noopener">tratamiento de mis datos</a> para recibir asesoría.</span>
+                <span>Acepto el <a href="politica-de-privacidad.html" target="_blank" rel="noopener">tratamiento de mis datos</a> y el <a href="aviso-legal.html" target="_blank" rel="noopener">aviso legal</a> para recibir asesoría.</span>
               </label>
             </fieldset>
 
@@ -311,10 +316,10 @@
             <h2 id="dolores-title">Elegir un plan de salud no debería ser tan difícil</h2>
           </header>
           <div class="pains">
-            <article class="pain"><span aria-hidden="true">⏳</span><p>Las citas con especialista tardan semanas y no sabes si otra opción sería más ágil.</p></article>
-            <article class="pain"><span aria-hidden="true">🤯</span><p>Hay demasiados planes y la letra pequeña no deja claro qué cubre cada uno.</p></article>
-            <article class="pain"><span aria-hidden="true">📄</span><p>Los trámites de afiliación o traslado te devuelven por un papel que faltaba.</p></article>
-            <article class="pain"><span aria-hidden="true">💼</span><p>Eres independiente o tienes empresa y no tienes claro qué ARL o aportes te corresponden.</p></article>
+            <article class="pain"><span class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg></span><h3>Esperas que no terminan</h3><p>Las citas con especialista tardan semanas y no sabes si otra opción sería más ágil.</p></article>
+            <article class="pain"><span class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-compare" /></svg></span><h3>Demasiadas opciones</h3><p>Hay muchos planes y la letra pequeña no deja claro qué cubre cada uno ni cuánto cuesta.</p></article>
+            <article class="pain"><span class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg></span><h3>Trámites que se devuelven</h3><p>La afiliación o el traslado se frena por un documento que faltaba o un formulario mal diligenciado.</p></article>
+            <article class="pain"><span class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-briefcase" /></svg></span><h3>Aportes y ARL confusos</h3><p>Eres independiente o tienes empresa y no sabes qué ARL, nivel de riesgo o aportes te corresponden.</p></article>
           </div>
           <p class="pains-answer">Para eso estamos: <strong>te explicamos, comparamos y te acompañamos</strong> hasta que quedes afiliado.</p>
         </div>
@@ -624,7 +629,7 @@
             </label>
             <label class="consent">
               <input type="checkbox" name="acepto" required />
-              <span>Acepto el <a href="politica-de-privacidad.html" target="_blank" rel="noopener">tratamiento de mis datos personales</a>.</span>
+              <span>Acepto el <a href="politica-de-privacidad.html" target="_blank" rel="noopener">tratamiento de mis datos personales</a> y el <a href="aviso-legal.html" target="_blank" rel="noopener">aviso legal</a>.</span>
             </label>
             <p class="form-error" id="leadError" role="alert" hidden></p>
             <button class="btn btn-wa btn-block" type="submit" data-track="wa_form">
@@ -652,6 +657,15 @@
       </section>
     </main>
 
+    <section class="trust-strip" aria-label="Transparencia">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span><div><strong>Sin costo para ti</strong><p>No cobramos por la asesoría ni por el trámite. El valor del plan lo fija cada entidad.</p></div></div>
+        <div class="trust-item"><span class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-scale" /></svg></span><div><strong>Asesoría vinculada</strong><p>Somos asesores comerciales vinculados a entidades de salud; no somos una EPS, ARL ni prepagada.</p></div></div>
+        <div class="trust-item"><span class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span><div><strong>Intermediación registrada</strong><p>En ARL actuamos como intermediarios inscritos ante el Ministerio del Trabajo.</p></div></div>
+        <div class="trust-item"><span class="service-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg></span><div><strong>Tus datos protegidos</strong><p>Solo los usamos para asesorarte, según la Ley 1581 de 2012.</p></div></div>
+      </div>
+    </section>
+
     <footer class="footer">
       <div class="container footer-grid">
         <div class="footer-brand">
@@ -670,6 +684,7 @@
             <li><a href="arl-independientes.html">ARL para independientes</a></li>
             <li><a href="salud-para-empresas.html">Empresas y pymes</a></li>
             <li><a href="documentos-afiliacion.html">Guía de documentos</a></li>
+            <li><a href="aviso-legal.html">Aviso legal</a></li>
           </ul>
         </div>
         <div>
@@ -686,8 +701,8 @@
       <div class="container legal">
         <p>© <span id="year">2026</span> INTEGRA SALUD · NIT 53092222. Todos los derechos reservados.</p>
         <p>
-          La información de este sitio es orientativa; coberturas, condiciones y precios dependen de cada entidad.
-          <a href="politica-de-privacidad.html">Política de tratamiento de datos (Ley 1581 de 2012)</a>.
+          INTEGRA SALUD es una asesoría comercial independiente: no es una EPS, ARL ni empresa de medicina prepagada, y no habla en nombre de ninguna entidad. Los nombres de las entidades se usan solo como referencia. Coberturas, condiciones y precios los define cada entidad.
+          <a href="aviso-legal.html">Aviso legal y términos</a> · <a href="politica-de-privacidad.html">Política de tratamiento de datos (Ley 1581 de 2012)</a>.
         </p>
       </div>
     </footer>
