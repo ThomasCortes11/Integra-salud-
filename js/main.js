@@ -162,7 +162,9 @@
     // Al elegir una opción se avanza solo: menos toques, más respuestas completas.
     qsa('input[type="radio"]', form).forEach((radio) => {
       radio.addEventListener("change", () => {
-        if (current < steps.length - 1) window.setTimeout(() => show(current + 1), 220);
+        // Se recuerda en qué paso se eligió: si la persona ya tocó «Siguiente», no se salta otra pregunta.
+        const desde = current;
+        if (desde < steps.length - 1) window.setTimeout(() => { if (current === desde) show(desde + 1); }, 220);
       });
     });
 
@@ -318,6 +320,7 @@
     // Las animaciones de aparición esperan a que el navegador esté libre.
     if ("requestIdleCallback" in window) window.requestIdleCallback(setupReveal, { timeout: 1200 });
     else window.setTimeout(setupReveal, 300);
+    qsa("[data-print]").forEach((boton) => boton.addEventListener("click", () => window.print()));
     const year = qs("#year");
     if (year) year.textContent = String(new Date().getFullYear());
   }

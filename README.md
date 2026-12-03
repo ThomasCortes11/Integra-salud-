@@ -24,6 +24,31 @@ Todos los botones de WhatsApp (16) llevan un mensaje distinto. Cuando escriba un
 
 ---
 
+## 📄 Páginas por servicio
+
+Además de la portada, el sitio tiene páginas propias para Google y para pauta:
+
+| Página | Para quién busca… |
+| --- | --- |
+| `medicina-prepagada.html` | medicina prepagada, planes para familias |
+| `planes-complementarios.html` | mejorar su EPS con un plan complementario |
+| `traslado-eps.html` | cómo cambiarse de EPS (360 días, excepciones, trámite) |
+| `arl-independientes.html` | ARL como contratista: obligatoriedad, 40 %, tarifas por riesgo |
+| `salud-para-empresas.html` | ARL y salud para empresas y pymes |
+| `documentos-afiliacion.html` | guía gratis para marcar e imprimir (anzuelo para escribir por WhatsApp) |
+
+Estas páginas **se generan** con `tools/paginas.py`: toma el encabezado, el pie y los botones de `index.html`, y el contenido de cada servicio está escrito dentro del script. Para cambiar un texto de esas páginas, edítalo en el script y vuelve a generar:
+
+```bash
+python tools/paginas.py .
+```
+
+Si cambias el teléfono, el menú o el pie en `index.html`, vuelve a correr el comando para que las páginas internas queden iguales.
+
+En cada página aparece la asesora, **Nini Johanna Hernández Chacón** (10 años de experiencia). Sin foto por ahora: se muestran sus iniciales.
+
+---
+
 ## ✏️ Cómo editar
 
 | Quiero cambiar… | Dónde |
@@ -31,6 +56,7 @@ Todos los botones de WhatsApp (16) llevan un mensaje distinto. Cuando escriba un
 | Número de WhatsApp, mensaje por defecto, teléfono | `config/site.config.js` **y** busca `3184479028` en `index.html` (Ctrl+F → reemplazar todo) |
 | Horario | `config/site.config.js` → `schedule` (aviso automático “Estamos atendiendo ahora” / “te respondemos mañana…”) **y** los textos de horario en `index.html` |
 | Entidades | `index.html`, sección `ENTIDADES` |
+| Asesora | `index.html` (bloque `asesora`) y `tools/paginas.py` (línea «Te atiende…») |
 | Textos, servicios, preguntas frecuentes | `index.html` (cada sección está marcada con un comentario `<!-- ===== -->`) |
 | Colores | `css/styles.css`, al inicio (`--navy-900`, `--wa`, etc.) |
 | Google Analytics / Pixel de Meta | `config/site.config.js` → `analytics.ga4Id` y `analytics.metaPixelId` |
@@ -67,7 +93,7 @@ En `index.html` busca `TESTIMONIOS`. La sección está comentada para que no apa
 - **GitHub Pages:** Settings → Pages → rama `main`, carpeta `/ (root)`.
 
 ### Si el dominio no es `www.integrasalud.co`
-Reemplaza `https://www.integrasalud.co` en `index.html`, `politica-de-privacidad.html`, `sitemap.xml` y `robots.txt`.
+Reemplaza `https://www.integrasalud.co` en `index.html`, `politica-de-privacidad.html`, `sitemap.xml`, `robots.txt` y en la variable `SITIO` de `tools/paginas.py` (luego vuelve a generar las páginas).
 
 ### Después de publicar
 1. Registra el sitio en [Google Search Console](https://search.google.com/search-console) y envía `sitemap.xml`.
@@ -96,7 +122,7 @@ favicon.ico, site.webmanifest, sitemap.xml, robots.txt
 
 ## ✅ Pendientes del cliente
 
-**Ya definido:** asesoría sin costo para el cliente · NIT 53092222 · horario L-V 7:00 a. m.–5:00 p. m. y sábados 7:00 a. m.–12:00 m. · entidades: Sura, Sanitas, Colsanitas, Compensar, Nueva EPS, Salud Total, Famisanar y Colmédica · correo actual `Saludtotal390@gmail.com` · +500 clientes asesorados (confirmado).
+**Ya definido:** asesoría sin costo para el cliente · NIT 53092222 · horario L-V 7:00 a. m.–5:00 p. m. y sábados 7:00 a. m.–12:00 m. · entidades: Colmédica, MedPlus, Sanitas, Salud Total, Nueva EPS y Famisanar · correo actual `Saludtotal390@gmail.com` · +500 clientes asesorados (confirmado).
 
 - [ ] Comprar el dominio (`integrasalud.co` u otro) y, si cambia, reemplazarlo como se indica arriba.
 - [ ] (Opcional) correo propio con el dominio, p. ej. `contacto@integrasalud.co`.
