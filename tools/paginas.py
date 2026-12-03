@@ -308,7 +308,7 @@ def pagina(p: dict) -> str:
     <meta name="description" content="{e(p["desc"])}" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="{url}" />
-    <meta name="theme-color" content="#071a33" />
+    <meta name="theme-color" content="#0b3d48" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CO" />
     <meta property="og:site_name" content="INTEGRA SALUD" />
@@ -469,7 +469,7 @@ def guia() -> str:
     <meta name="description" content="{e(desc)}" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="{url}" />
-    <meta name="theme-color" content="#071a33" />
+    <meta name="theme-color" content="#0b3d48" />
     <meta property="og:type" content="article" />
     <meta property="og:locale" content="es_CO" />
     <meta property="og:site_name" content="INTEGRA SALUD" />
