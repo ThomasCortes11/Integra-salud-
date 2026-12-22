@@ -1,32 +1,32 @@
 /* ==========================================================================
-   INTEGRA SALUD — estilos
-   Paleta «Cuidado cálido»: petróleo (del azul verdoso del logo), coral y crema/salvia.
-   Encabezado y héroe en petróleo (donde luce el logo); contenido claro y cálido.
+   Empresarial Axis — estilos
+   Paleta «Salud y confianza»: azul médico, verde salud y blanco (los colores del símbolo).
+   --navy-* y --blue-* son los azules; --mint-* son los verdes de acento.
    ========================================================================== */
 
 :root {
-  --navy-950: #062a32;
-  --navy-900: #0b3d48;
-  --navy-800: #0f4c5c;
-  --navy-700: #175e6e;
-  --blue-600: #1d7484;
-  --blue-500: #2a8c9c;
-  --mint-400: #f2a37f;
-  --mint-500: #e8835f;
-  --mint-700: #b5532f;
+  --navy-950: #04263b;
+  --navy-900: #073b55;
+  --navy-800: #0a4f6e;
+  --navy-700: #0f6685;
+  --blue-600: #0b6fa0;
+  --blue-500: #1494c4;
+  --mint-400: #4fe0b0;
+  --mint-500: #17b890;
+  --mint-700: #0b7a5e;
   --wa: #25d366;
   --wa-dark: #128c4b;
 
-  --bg: #fffcf8;
-  --bg-soft: #f8f1e8;
-  --text: #23303a;
-  --muted: #56636c;
-  --line: #eadfd3;
+  --bg: #ffffff;
+  --bg-soft: #eef7f9;
+  --text: #16303f;
+  --muted: #4d6370;
+  --line: #d5e6eb;
 
   --radius: 18px;
   --radius-lg: 26px;
-  --shadow: 0 10px 30px rgba(11, 61, 72, 0.08);
-  --shadow-lg: 0 24px 60px rgba(11, 61, 72, 0.16);
+  --shadow: 0 10px 30px rgba(7, 59, 85, 0.08);
+  --shadow-lg: 0 24px 60px rgba(7, 59, 85, 0.16);
   --header-h: 72px;
   --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -230,7 +230,7 @@ p {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(11, 61, 72, 0.92);
+  background: rgba(7, 59, 85, 0.92);
   backdrop-filter: saturate(1.4) blur(10px);
   -webkit-backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -265,8 +265,8 @@ p {
 }
 
 .brand-text strong {
-  font-size: 1.15rem;
-  letter-spacing: 0.06em;
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
   font-weight: 800;
 }
 
@@ -274,7 +274,7 @@ p {
   font-size: 0.72rem;
   letter-spacing: 0.42em;
   font-weight: 800;
-  background: linear-gradient(90deg, #f2a37f, var(--mint-400));
+  background: linear-gradient(90deg, #4fe0b0, var(--mint-400));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -355,8 +355,8 @@ p {
   overflow: hidden;
   color: #fff;
   background:
-    radial-gradient(900px 500px at 85% 20%, rgba(42, 140, 156, 0.28), transparent 60%),
-    radial-gradient(700px 500px at 10% 90%, rgba(242, 163, 127, 0.16), transparent 60%),
+    radial-gradient(900px 500px at 85% 20%, rgba(20, 148, 196, 0.28), transparent 60%),
+    radial-gradient(700px 500px at 10% 90%, rgba(79, 224, 176, 0.16), transparent 60%),
     linear-gradient(160deg, var(--navy-950), var(--navy-900) 50%, var(--navy-800));
   padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(3.5rem, 7vw, 6rem);
 }
@@ -387,7 +387,7 @@ p {
   height: 8px;
   border-radius: 50%;
   background: var(--mint-400);
-  box-shadow: 0 0 0 4px rgba(242, 163, 127, 0.2);
+  box-shadow: 0 0 0 4px rgba(79, 224, 176, 0.2);
 }
 
 .hero h1 {
@@ -397,7 +397,7 @@ p {
 }
 
 .accent {
-  background: linear-gradient(90deg, #f6b597, var(--mint-400));
+  background: linear-gradient(90deg, #8cf0cf, var(--mint-400));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -459,7 +459,7 @@ p {
 }
 
 .chat {
-  background: #0a3540;
+  background: #06344c;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-lg);
   box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45);
@@ -473,7 +473,7 @@ p {
   align-items: center;
   gap: 0.7rem;
   padding: 0.9rem 1.1rem;
-  background: #0d4350;
+  background: #094360;
 }
 
 .chat-head img {
@@ -503,8 +503,8 @@ p {
   gap: 0.65rem;
   padding: 1.2rem 1.1rem 1.4rem;
   background:
-    radial-gradient(circle at 20% 10%, rgba(42, 140, 156, 0.08), transparent 40%),
-    #082f38;
+    radial-gradient(circle at 20% 10%, rgba(20, 148, 196, 0.08), transparent 40%),
+    #052c42;
 }
 
 .msg {
@@ -524,7 +524,7 @@ p {
 
 .msg.out {
   align-self: flex-start;
-  background: #14505e;
+  background: #0e5578;
   border-bottom-left-radius: 4px;
 }
 
@@ -761,7 +761,7 @@ p {
 
 .option input:checked + span {
   border-color: var(--blue-600);
-  background: #eef6f2;
+  background: #ecf7fa;
 }
 
 .option input:focus-visible + span {
@@ -807,7 +807,7 @@ p {
 .field textarea:focus {
   outline: none;
   border-color: var(--blue-600);
-  box-shadow: 0 0 0 4px rgba(29, 116, 132, 0.15);
+  box-shadow: 0 0 0 4px rgba(11, 111, 160, 0.15);
 }
 
 .consent {
@@ -921,7 +921,7 @@ p {
 .pain p {
   margin: 0;
   font-weight: 600;
-  color: #2c3b43;
+  color: #23404f;
 }
 
 .pains-answer {
@@ -947,7 +947,7 @@ p {
 .service:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
-  border-color: #bcd6ca;
+  border-color: #a9d6dc;
 }
 
 .service-icon {
@@ -956,7 +956,7 @@ p {
   border-radius: 14px;
   display: grid;
   place-items: center;
-  background: linear-gradient(140deg, #e6f1ec, #fcebe2);
+  background: linear-gradient(140deg, #e0f1f8, #dcf6ec);
   color: var(--blue-600);
   margin-bottom: 1rem;
 }
@@ -1036,7 +1036,7 @@ p {
 }
 
 .compare .highlight {
-  background: #fdf3ed;
+  background: #eafaf4;
 }
 
 .compare thead .highlight {
@@ -1308,7 +1308,7 @@ p {
   text-align: center;
   padding: clamp(3.5rem, 7vw, 5.5rem) 0;
   background:
-    radial-gradient(700px 400px at 50% 0%, rgba(242, 163, 127, 0.18), transparent 60%),
+    radial-gradient(700px 400px at 50% 0%, rgba(79, 224, 176, 0.18), transparent 60%),
     linear-gradient(160deg, var(--navy-800), var(--navy-950));
 }
 
@@ -1580,7 +1580,7 @@ p {
     padding: 0.6rem 0.8rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
     background: rgba(255, 255, 255, 0.97);
     border-top: 1px solid var(--line);
-    box-shadow: 0 -10px 30px rgba(11, 61, 72, 0.12);
+    box-shadow: 0 -10px 30px rgba(7, 59, 85, 0.12);
   }
 
   .mobile-bar a {
@@ -1763,7 +1763,7 @@ p {
 .rel-link:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow);
-  border-color: #bcd6ca;
+  border-color: #a9d6dc;
 }
 .rel-arrow {
   margin-left: auto;
@@ -1822,8 +1822,8 @@ p {
   align-items: center;
   padding: 1.6rem 1.8rem;
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, #e8f2ee, #fdeee6);
-  border: 1px solid #d1e2da;
+  background: linear-gradient(135deg, #e2f2f9, #e2f8ef);
+  border: 1px solid #c6e3e6;
 }
 .lead-magnet .service-icon {
   width: 64px;
@@ -1948,7 +1948,7 @@ p {
 /* ---------- Íconos pro (sin emojis) ---------- */
 .pain { display: grid; gap: 0.45rem; align-content: start; position: relative; overflow: hidden; transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
 .pain::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--mint-500), var(--blue-500)); opacity: 0.85; }
-.pain:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: #d9c9b8; }
+.pain:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: #a9d6dc; }
 .pains .pain .service-icon { display: grid; font-size: inherit; margin-bottom: 0.35rem; }
 .pain h3 { margin: 0; font-size: 1.06rem; color: var(--navy-900); }
 .pains .pain p { font-weight: 500; color: var(--muted); }
@@ -1956,6 +1956,25 @@ p {
 .opt-ico { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--bg-soft); color: var(--blue-600); font-style: normal; transition: background-color 150ms ease, color 150ms ease; }
 .opt-ico .icon { width: 20px; height: 20px; }
 .option input:checked + span .opt-ico { background: var(--blue-600); color: #fff; }
+
+/* ---------- Gancho de la portada ---------- */
+.hero-hook { font-size: clamp(1.15rem, 1.05rem + 0.6vw, 1.45rem); font-weight: 800; line-height: 1.35; margin-bottom: 0.7rem; max-width: 26em; }
+.hero-hook + .lead { margin-bottom: 1.6rem; }
+
+/* ---------- Calculadora ---------- */
+.calc { display: grid; grid-template-columns: 1fr 1fr; padding: 0; overflow: hidden; max-width: 980px; margin: 0 auto 1.4rem; }
+.calc-form { padding: clamp(1.3rem, 3vw, 2.4rem); }
+.calc-form #calcIngreso { font-size: 1.5rem; font-weight: 800; color: var(--navy-900); }
+.calc-note { background: #fff4dc; color: #7a4a00; border-radius: 12px; padding: 0.7rem 0.9rem; font-size: 0.92rem; font-weight: 600; line-height: 1.45; }
+.calc-result { padding: clamp(1.3rem, 3vw, 2.4rem); color: #fff; background: linear-gradient(160deg, var(--navy-900), var(--navy-700)); }
+.calc-label { margin: 0; color: #cfe3ee; font-weight: 600; }
+.calc-total { margin: 0.1rem 0 1rem; font-size: clamp(2.3rem, 1.6rem + 2.6vw, 3.3rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: var(--mint-400); }
+.calc-list { margin: 0 0 1.4rem; }
+.calc-list div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+.calc-list dd { margin: 0; font-weight: 800; text-align: right; }
+.calc-list .calc-base { border: 0; color: #cfe3ee; font-size: 0.92rem; }
+.calc-free { margin: 0.9rem 0 0; font-size: 0.9rem; color: #cfe3ee; text-align: center; }
+@media (max-width: 760px) { .calc { grid-template-columns: 1fr; } }
 
 /* ---------- Franja de transparencia ---------- */
 .trust-strip { background: var(--bg-soft); border-top: 1px solid var(--line); padding: 2.4rem 0; }
@@ -1976,3 +1995,7 @@ p {
 .legal-box { background: var(--bg-soft); border: 1px solid var(--line); border-left: 4px solid var(--mint-500); border-radius: 14px; padding: 1.1rem 1.3rem; margin: 1.4rem 0; }
 .legal-box p { margin: 0; }
 .trust-item .service-icon { background: #fff; box-shadow: 0 1px 0 var(--line); }
+
+/* ---------- Menú en pantallas medianas: cabe en una sola línea ---------- */
+.main-nav a { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1040px) { .main-nav a[href$="#como-funciona"] { display: none; } }

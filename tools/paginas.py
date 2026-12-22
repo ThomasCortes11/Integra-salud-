@@ -1,4 +1,4 @@
-"""Genera las páginas por servicio de INTEGRA SALUD a partir de index.html.
+"""Genera las páginas por servicio de Empresarial Axis a partir de index.html.
 
 Usa el mismo ícono-sprite, encabezado, pie, botón flotante y barra del celular de la portada,
 así cualquier cambio de contacto en index.html se replica volviendo a correr este script:
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(sys.argv[1])
-SITIO = "https://www.integrasalud.co"
+SITIO = "https://empresarialaxis.com"
 WA = "https://wa.me/573184479028"
 idx = RAIZ.joinpath("index.html").read_text(encoding="utf-8")
 
@@ -24,7 +24,8 @@ def entre(a: str, b: str) -> str:
 sprite = entre('    <svg width="0" height="0" class="sprite"', '    <a class="skip-link"')
 header = entre('    <header class="topbar">', '    <main id="contenido">')
 pie = idx[idx.index('    <footer class="footer">'):idx.index('  </body>')]
-for k in ["#servicios", "#comparar", "#como-funciona", "#preguntas"]:
+calculadora = entre('      <!-- ============ CALCULADORA', '      <!-- ============ QUIZ')
+for k in ["#servicios", "#calculadora", "#comparar", "#como-funciona", "#preguntas"]:
     header = header.replace(f'href="{k}"', f'href="index.html{k}"')
 header = header.replace('href="#inicio"', 'href="index.html"')
 e = html.escape
@@ -38,7 +39,8 @@ def wa(msg: str, track: str, txt: str, cls: str = "btn btn-wa btn-lg") -> str:
 SERVICIOS = [
     ("medicina-prepagada.html", "Medicina prepagada", "i-hospital"),
     ("planes-complementarios.html", "Planes complementarios", "i-plus"),
-    ("traslado-eps.html", "Afiliación y traslado de EPS", "i-steth"),
+    ("afiliacion-eps.html", "Afiliación a EPS", "i-steth"),
+    ("traslado-eps.html", "Traslado de EPS", "i-compare"),
     ("arl-independientes.html", "ARL para independientes", "i-shield"),
     ("salud-para-empresas.html", "Salud y ARL para empresas", "i-briefcase"),
     ("documentos-afiliacion.html", "Guía de documentos", "i-doc"),
@@ -47,8 +49,8 @@ SERVICIOS = [
 PAGINAS = [
     {
         "archivo": "medicina-prepagada.html",
-        "titulo": "Medicina prepagada: compara y cotiza con asesoría sin costo | INTEGRA SALUD",
-        "desc": "Te comparamos planes de medicina prepagada según tu edad, tu familia y tu ciudad: red de clínicas, preexistencias, periodos de espera y valor mensual. Asesoría sin costo por WhatsApp.",
+        "titulo": "Medicina prepagada: compara y cotiza | Empresarial Axis",
+        "desc": "Comparamos planes de medicina prepagada según tu edad, familia y ciudad: clínicas, preexistencias y valor mensual. Asesoría sin costo por WhatsApp.",
         "miga": "Medicina prepagada",
         "kicker": "Medicina prepagada",
         "h1": "Medicina prepagada <span class=\"accent\">sin letra pequeña</span>",
@@ -85,8 +87,8 @@ PAGINAS = [
     },
     {
         "archivo": "planes-complementarios.html",
-        "titulo": "Plan complementario de salud: mejora tu EPS | INTEGRA SALUD",
-        "desc": "Un plan complementario mejora la atención de tu EPS con más comodidad y agilidad por un valor mensual adicional. Te explicamos si te conviene y te ayudamos a afiliarte, sin costo.",
+        "titulo": "Plan complementario de salud EPS | Empresarial Axis",
+        "desc": "Mejora la atención de tu EPS con un plan complementario. Te explicamos qué incluye, si te conviene y te ayudamos a afiliarte, sin costo.",
         "miga": "Planes complementarios",
         "kicker": "Planes complementarios",
         "h1": "Mejora tu EPS <span class=\"accent\">sin pagar una prepagada</span>",
@@ -121,11 +123,50 @@ PAGINAS = [
         "servicio": "Asesoría en planes complementarios de salud",
     },
     {
+        "archivo": "afiliacion-eps.html",
+        "titulo": "Afiliación a EPS: requisitos y trámite | Empresarial Axis",
+        "desc": "Cómo afiliarte a una EPS como empleado, independiente o beneficiario: requisitos, documentos y aportes. Te acompañamos en el trámite sin costo.",
+        "miga": "Afiliación a EPS",
+        "kicker": "Afiliación a EPS",
+        "h1": "Afíliate a tu EPS <span class=\"accent\">sin reprocesos</span>",
+        "lead": "Te decimos cómo te corresponde afiliarte, qué documentos necesitas, a quién puedes incluir y qué EPS tiene buena red en tu ciudad. Y te acompañamos en el trámite.",
+        "wa": ("Hola, quiero afiliarme a una EPS. ¿Me ayudan con el trámite?", "wa_pg_afiliacion", "Afiliarme a una EPS"),
+        "puntos": ["Empleados e independientes", "Incluye a tu familia", "Te acompañamos en el trámite"],
+        "para_quien_t": "¿Cuál es tu caso?",
+        "para_quien": [
+            ("i-briefcase", "Empiezas un trabajo", "Tú eliges la EPS y tu empleador reporta el ingreso y paga los aportes contigo."),
+            ("i-laptop", "Eres independiente", "Te afilias como cotizante y pagas tu aporte cada mes por la planilla PILA."),
+            ("i-family", "Quieres incluir a tu familia", "Pareja, hijos y, en algunos casos, padres pueden quedar como beneficiarios."),
+            ("i-help", "No sabes en qué estado estás", "Revisamos contigo si sigues activo en una EPS antes de iniciar el trámite."),
+        ],
+        "revisar_t": "Lo que debes saber antes de afiliarte",
+        "revisar": [
+            ("Tú eliges la EPS", "La elección es libre: ni tu empleador ni nadie más puede escogerla por ti."),
+            ("Aporte si eres empleado", "Por regla general es el 12,5 % de tu salario: 4 % lo pones tú y 8,5 % tu empleador."),
+            ("Aporte si eres independiente", "Pagas el 12,5 % sobre tu base de cotización. En contratos de prestación de servicios, la base es el 40 % del valor mensual y nunca menos de un salario mínimo."),
+            ("Beneficiarios", "Tu cónyuge o compañero permanente, los hijos menores de 25 años que dependan de ti y los hijos con incapacidad permanente."),
+            ("Tus padres", "Pueden ser beneficiarios si dependen de ti y no tienes cónyuge, compañero permanente ni hijos con derecho."),
+            ("Elige por la red", "Mira qué clínicas e IPS te quedan cerca antes de decidir por el nombre."),
+        ],
+        "nota": "Información general basada en la normativa del Sistema General de Seguridad Social en Salud (Decreto 780 de 2016). Revisamos tu caso concreto antes de iniciar cualquier trámite.",
+        "faq": [
+            ("¿Qué documentos necesito para afiliarme a una EPS?", "El Formulario Único de Afiliación, tu documento de identidad y el de tus beneficiarios, más los que prueban el parentesco, como el registro civil. En nuestra guía de documentos tienes la lista para imprimir."),
+            ("¿Puedo afiliarme a una EPS como independiente?", "Sí. Te afilias como cotizante independiente y pagas tu aporte mensual por la planilla PILA."),
+            ("¿Hasta qué edad puedo tener a mis hijos como beneficiarios?", "Hasta que cumplan 25 años si dependen económicamente de ti. Si tienen una incapacidad permanente y dependen de ti, no hay límite de edad."),
+            ("¿Mi empresa puede escoger la EPS por mí?", "No. La elección de la EPS es libre y la haces tú."),
+            ("Ya tengo EPS, ¿debo afiliarme otra vez?", "No. Si quieres otra EPS, lo que corresponde es un traslado y tiene sus propios requisitos."),
+            ("¿Cobran por la asesoría?", "No. La asesoría es sin costo para ti; tus aportes se pagan por los canales oficiales."),
+        ],
+        "cta_t": "Empieza tu afiliación hoy",
+        "cta_p": "Dinos si eres empleado o independiente, en qué ciudad vives y a quién quieres incluir. Te respondemos por WhatsApp.",
+        "servicio": "Asesoría en afiliación a EPS",
+    },
+    {
         "archivo": "traslado-eps.html",
-        "titulo": "Cómo cambiarse de EPS: requisitos y asesoría sin costo | INTEGRA SALUD",
-        "desc": "¿Quieres cambiarte de EPS? Te decimos si ya puedes hacerlo (360 días de permanencia o una excepción), qué EPS te conviene en tu ciudad y te acompañamos en el trámite. Sin costo.",
+        "titulo": "Traslado de EPS: requisitos y trámite | Empresarial Axis",
+        "desc": "Cómo cambiarte de EPS: 360 días de permanencia, excepciones y trámite. Revisamos si ya puedes trasladarte y te acompañamos sin costo.",
         "miga": "Traslado de EPS",
-        "kicker": "Afiliación y traslado de EPS",
+        "kicker": "Traslado de EPS",
         "h1": "Cámbiate de EPS <span class=\"accent\">sin enredos</span>",
         "lead": "Te decimos si ya puedes trasladarte, cuál EPS tiene mejor red en tu ciudad y te guiamos paso a paso en el trámite, para que tú y tu familia queden bien afiliados.",
         "wa": ("Hola, quiero cambiarme de EPS. ¿Me ayudan a revisar si ya puedo?", "wa_pg_traslado", "Revisar si puedo cambiarme"),
@@ -157,12 +198,13 @@ PAGINAS = [
         ],
         "cta_t": "Revisemos si ya te puedes cambiar",
         "cta_p": "Dinos en qué EPS estás, desde cuándo y en qué ciudad vives. Te respondemos por WhatsApp.",
-        "servicio": "Asesoría en afiliación y traslado de EPS",
+        "servicio": "Asesoría en traslado de EPS",
     },
     {
         "archivo": "arl-independientes.html",
-        "titulo": "ARL para independientes: cuándo es obligatoria y cuánto se paga | INTEGRA SALUD",
-        "desc": "Si tienes contrato de prestación de servicios de más de un mes, la ARL es obligatoria. Te explicamos el nivel de riesgo, la base de cotización (40 %) y te ayudamos a afiliarte. Sin costo.",
+        "titulo": "Afiliación a ARL para independientes | Empresarial Axis",
+        "desc": "ARL para independientes y contratistas: cuándo es obligatoria, tarifas por nivel de riesgo y cómo afiliarte. Asesoría sin costo por WhatsApp.",
+        "calculadora": True,
         "miga": "ARL para independientes",
         "kicker": "ARL para independientes",
         "h1": "Tu ARL como independiente, <span class=\"accent\">bien hecha</span>",
@@ -211,8 +253,8 @@ PAGINAS = [
     },
     {
         "archivo": "salud-para-empresas.html",
-        "titulo": "Salud y ARL para empresas y pymes: asesoría sin costo | INTEGRA SALUD",
-        "desc": "Asesoría para empresas y pymes: afiliación de trabajadores a ARL con el nivel de riesgo correcto, contratistas al día y planes de salud como beneficio para tu equipo. Sin costo.",
+        "titulo": "Afiliación a ARL y salud para empresas | Empresarial Axis",
+        "desc": "Afilia a tus trabajadores a la ARL con el riesgo correcto, mantén a tus contratistas al día y ofrece planes de salud a tu equipo. Asesoría sin costo.",
         "miga": "Empresas y pymes",
         "kicker": "Empresas y pymes",
         "h1": "Tu equipo protegido <span class=\"accent\">y tu empresa al día</span>",
@@ -264,7 +306,7 @@ def pagina(p: dict) -> str:
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}
     otros_ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Service", "name": p["servicio"], "serviceType": p["miga"], "url": url,
-         "provider": {"@id": f"{SITIO}/#negocio"}, "areaServed": {"@type": "Country", "name": "Colombia"},
+         "provider": {"@type": "InsuranceAgency", "@id": f"{SITIO}/#negocio", "name": "Empresarial Axis", "url": f"{SITIO}/", "telephone": "+57 318 447 9028"}, "areaServed": {"@type": "Country", "name": "Colombia"},
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "COP", "description": "Asesoría sin costo"}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{SITIO}/"},
@@ -308,10 +350,10 @@ def pagina(p: dict) -> str:
     <meta name="description" content="{e(p["desc"])}" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="{url}" />
-    <meta name="theme-color" content="#0b3d48" />
+    <meta name="theme-color" content="#073b55" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CO" />
-    <meta property="og:site_name" content="INTEGRA SALUD" />
+    <meta property="og:site_name" content="Empresarial Axis" />
     <meta property="og:title" content="{e(p["titulo"])}" />
     <meta property="og:description" content="{e(p["desc"])}" />
     <meta property="og:url" content="{url}" />
@@ -375,7 +417,7 @@ def pagina(p: dict) -> str:
           <div class="center">{wa(msg, track + "_mid", "Escríbenos por WhatsApp", "btn btn-wa")}</div>
         </div>
       </section>
-{tabla}
+{calculadora if p.get("calculadora") else ""}{tabla}
       <section class="section" aria-labelledby="pasos-title">
         <div class="container">
           <header class="section-head"><p class="kicker">Así de fácil</p><h2 id="pasos-title">Cómo te acompañamos</h2></header>
@@ -456,7 +498,7 @@ def guia() -> str:
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{SITIO}/"},
         {"@type": "ListItem", "position": 2, "name": "Guía de documentos", "item": url}]}
-    titulo = "Documentos para afiliarte o cambiarte de EPS: lista para imprimir | INTEGRA SALUD"
+    titulo = "Documentos para afiliarse a una EPS | Empresarial Axis"
     desc = ("Lista de documentos para afiliarte a una EPS, incluir beneficiarios (cónyuge, compañero permanente, hijos) "
             "o trasladarte de EPS. Gratis y para imprimir.")
     msg = "Hola, estoy revisando la guía de documentos y quiero que me ayuden con mi caso."
@@ -469,15 +511,16 @@ def guia() -> str:
     <meta name="description" content="{e(desc)}" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="{url}" />
-    <meta name="theme-color" content="#0b3d48" />
+    <meta name="theme-color" content="#073b55" />
     <meta property="og:type" content="article" />
     <meta property="og:locale" content="es_CO" />
-    <meta property="og:site_name" content="INTEGRA SALUD" />
+    <meta property="og:site_name" content="Empresarial Axis" />
     <meta property="og:title" content="{e(titulo)}" />
     <meta property="og:description" content="{e(desc)}" />
     <meta property="og:url" content="{url}" />
     <meta property="og:image" content="{SITIO}/assets/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="{SITIO}/assets/og-image.jpg" />
     <link rel="icon" href="favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -539,7 +582,7 @@ def guia() -> str:
 
 if __name__ == "__main__":
     for p in PAGINAS:
-        RAIZ.joinpath(p["archivo"]).write_text(pagina(p), encoding="utf-8")
+        RAIZ.joinpath(p["archivo"]).write_text(pagina(p), encoding="utf-8", newline="\n")
         print("ok", p["archivo"])
-    RAIZ.joinpath("documentos-afiliacion.html").write_text(guia(), encoding="utf-8")
+    RAIZ.joinpath("documentos-afiliacion.html").write_text(guia(), encoding="utf-8", newline="\n")
     print("ok documentos-afiliacion.html")

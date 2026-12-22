@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.integrasalud.co/sitemap.xml
+Sitemap: https://empresarialaxis.com/sitemap.xml

@@ -1,4 +1,4 @@
-# INTEGRA SALUD — Página web de ventas
+# Empresarial Axis — Página web de ventas
 
 Landing de una sola página para **conseguir clientes por WhatsApp** que buscan asesoría en EPS, medicina prepagada, planes complementarios y ARL.
 
@@ -10,7 +10,7 @@ Es HTML, CSS y JavaScript puros: no hay nada que instalar ni compilar. Se public
 
 | Elemento | Qué hace |
 | --- | --- |
-| **Héroe** | Promesa clara (“Elige bien tu EPS, prepagada o ARL. Sin enredos.”), botón de WhatsApp y una conversación de ejemplo que muestra cómo es la atención |
+| **Héroe** | Promesa clara (“Tu afiliación a EPS, ARL y medicina prepagada. Sin enredos.”), botón de WhatsApp y una conversación de ejemplo que muestra cómo es la atención |
 | **Quiz “Encuentra tu opción”** | 3 preguntas (para quién, qué busca, nombre y ciudad). Abre WhatsApp con el caso ya escrito, así el asesor responde directo |
 | **¿Te suena familiar?** | Nombra los problemas del cliente (citas demoradas, letra pequeña, trámites) |
 | **Servicios** | 6 tarjetas; cada una abre WhatsApp con un mensaje distinto, así se sabe qué le interesa a cada cliente |
@@ -32,6 +32,7 @@ Además de la portada, el sitio tiene páginas propias para Google y para pauta:
 | --- | --- |
 | `medicina-prepagada.html` | medicina prepagada, planes para familias |
 | `planes-complementarios.html` | mejorar su EPS con un plan complementario |
+| `afiliacion-eps.html` | afiliarse a una EPS (empleado, independiente, beneficiarios) |
 | `traslado-eps.html` | cómo cambiarse de EPS (360 días, excepciones, trámite) |
 | `arl-independientes.html` | ARL como contratista: obligatoriedad, 40 %, tarifas por riesgo |
 | `salud-para-empresas.html` | ARL y salud para empresas y pymes |
@@ -59,6 +60,7 @@ En cada página aparece la asesora, **Nini Johanna Hernández Chacón** (10 año
 | Asesora | `index.html` (bloque `asesora`) y `tools/paginas.py` (línea «Te atiende…») |
 | Textos, servicios, preguntas frecuentes | `index.html` (cada sección está marcada con un comentario `<!-- ===== -->`) |
 | Colores | `css/styles.css`, al inicio (`--navy-900`, `--wa`, etc.) |
+| **Salario mínimo de la calculadora (cada enero)** | `config/site.config.js` → `salarioMinimo` (valor y año), y el texto bajo la calculadora en `index.html` |
 | Google Analytics / Pixel de Meta | `config/site.config.js` → `analytics.ga4Id` y `analytics.metaPixelId` |
 | Correo y datos del responsable de datos | `index.html` y `politica-de-privacidad.html` |
 
@@ -85,15 +87,15 @@ En `index.html` busca `TESTIMONIOS`. La sección está comentada para que no apa
 
 ### Netlify (recomendado, gratis)
 1. Entra a [app.netlify.com/drop](https://app.netlify.com/drop) y arrastra la carpeta del proyecto.
-2. En *Domain management* conecta el dominio (`integrasalud.co`).
+2. En *Domain management* conecta el dominio (`empresarialaxis.com`).
 3. Netlify activa HTTPS automáticamente. La página `404.html` se usa sola.
 
 ### Otras opciones
 - **Vercel / Cloudflare Pages:** importa el repositorio. Framework: *Other*. Build command: vacío. Carpeta de salida: `.` (raíz).
 - **GitHub Pages:** Settings → Pages → rama `main`, carpeta `/ (root)`.
 
-### Si el dominio no es `www.integrasalud.co`
-Reemplaza `https://www.integrasalud.co` en `index.html`, `politica-de-privacidad.html`, `sitemap.xml`, `robots.txt` y en la variable `SITIO` de `tools/paginas.py` (luego vuelve a generar las páginas).
+### Si el dominio no es `empresarialaxis.com`
+Reemplaza `https://empresarialaxis.com` en `index.html`, `politica-de-privacidad.html`, `sitemap.xml`, `robots.txt` y en la variable `SITIO` de `tools/paginas.py` (luego vuelve a generar las páginas).
 
 ### Después de publicar
 1. Registra el sitio en [Google Search Console](https://search.google.com/search-console) y envía `sitemap.xml`.
@@ -124,10 +126,8 @@ favicon.ico, site.webmanifest, sitemap.xml, robots.txt
 
 **Ya definido:** asesoría sin costo para el cliente · NIT 53092222 · horario L-V 7:00 a. m.–5:00 p. m. y sábados 7:00 a. m.–12:00 m. · entidades: Colmédica, MedPlus, Sanitas, Salud Total, Nueva EPS y Famisanar · correo actual `Saludtotal390@gmail.com` · +500 clientes asesorados (confirmado).
 
-- [ ] Comprar el dominio (`integrasalud.co` u otro) y, si cambia, reemplazarlo como se indica arriba.
-- [ ] (Opcional) correo propio con el dominio, p. ej. `contacto@integrasalud.co`.
-- [ ] Testimonios reales con autorización (nombre, ciudad y texto), cuando los haya.
-- [ ] Foto real del asesor o del equipo (aumenta mucho la confianza).
+- [ ] Comprar el dominio `empresarialaxis.com` (libre al 22-dic-2026) y conectarlo.
+- [ ] (Opcional) correo propio con el dominio, p. ej. `contacto@empresarialaxis.com`.
 - [ ] Enlaces de Instagram, Facebook y TikTok, si existen.
 - [ ] IDs de Google Analytics y Pixel de Meta.
 

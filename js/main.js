@@ -1,4 +1,4 @@
-/* INTEGRA SALUD — interacción de la página.
+/* Empresarial Axis — interacción de la página.
    Todo el contenido ya está en el HTML; este archivo solo agrega comportamiento. */
 (function () {
   "use strict";
@@ -6,7 +6,7 @@
   const config = window.SITE_CONFIG || {};
   const contact = config.contact || {};
   const WA_NUMBER = contact.whatsappNumber || "573184479028";
-  const WA_DEFAULT = contact.whatsappDefaultMessage || "Hola, quiero asesoría en salud con INTEGRA SALUD.";
+  const WA_DEFAULT = contact.whatsappDefaultMessage || "Hola, quiero asesoría en salud con Empresarial Axis.";
 
   const qs = (selector, scope) => (scope || document).querySelector(selector);
   const qsa = (selector, scope) => Array.from((scope || document).querySelectorAll(selector));
@@ -224,6 +224,63 @@
     });
   }
 
+  /* ---------- Calculadora de aportes para independientes ---------- */
+  function setupCalc() {
+    const input = qs("#calcIngreso");
+    const riesgo = qs("#calcRiesgo");
+    const minimo = config.salarioMinimo;
+    if (!input || !riesgo || !minimo) return;
+    const boton = qs("#calcWa");
+    const nota = qs("#calcNota");
+    const pesos = (n) => "$ " + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    const put = (id, text) => { qs(id).textContent = text; };
+    let tocado = false;
+
+    put("#calcAnio", String(minimo.anio));
+    put("#calcMinimo", pesos(minimo.valor));
+
+    function calcular() {
+      const ingreso = Number(input.value.replace(/\D/g, ""));
+      input.value = ingreso ? pesos(ingreso) : "";
+      const opcion = riesgo.selectedOptions[0];
+      const tarifa = Number(opcion.dataset.tarifa);
+      const pagaContratante = Number(opcion.value) >= 4; // riesgo IV y V: la ARL la paga el contratante
+      put("#calcTarifa", tarifa.toLocaleString("es-CO", { minimumFractionDigits: 3 }) + " %");
+
+      if (!ingreso) {
+        ["#calcTotal", "#calcSalud", "#calcPension", "#calcArl", "#calcBase"].forEach((id) => put(id, "—"));
+        showError(nota, "");
+        boton.href = waUrl(boton.dataset.wa);
+        return;
+      }
+      const base = Math.min(Math.max(ingreso * 0.4, minimo.valor), minimo.valor * 25);
+      const salud = Math.round(base * 0.125);
+      const pension = Math.round(base * 0.16);
+      const arl = pagaContratante ? 0 : Math.round((base * tarifa) / 100);
+      const total = salud + pension + arl;
+
+      put("#calcTotal", pesos(total));
+      put("#calcSalud", pesos(salud));
+      put("#calcPension", pesos(pension));
+      put("#calcArl", pagaContratante ? "La paga tu contratante" : pesos(arl));
+      put("#calcBase", pesos(base));
+
+      let aviso = "";
+      if (ingreso < minimo.valor) aviso = "Ganas menos de un salario mínimo: puede que te apliquen otras reglas. Escríbenos y lo revisamos.";
+      else if (ingreso * 0.4 < minimo.valor) aviso = "El 40 % de tu contrato es menos de un salario mínimo, así que se aporta sobre el mínimo.";
+      else if (base >= minimo.valor * 4) aviso = "Por tu nivel de ingresos se suma el Fondo de Solidaridad Pensional (desde el 1 % de la base), que no está incluido aquí.";
+      showError(nota, aviso);
+
+      boton.href = waUrl(tocado
+        ? "Hola, soy independiente y quiero afiliarme.\nMi contrato es de " + pesos(ingreso) + " al mes, riesgo " + ["I", "II", "III", "IV", "V"][opcion.value - 1] + ".\nLa calculadora me dio " + pesos(total) + " al mes. ¿Me ayudan?"
+        : boton.dataset.wa);
+    }
+
+    input.addEventListener("focus", () => input.select());
+    [input, riesgo].forEach((campo) => campo.addEventListener("input", () => { tocado = true; calcular(); }));
+    calcular();
+  }
+
   /* ---------- Estado de atención (hora de Colombia) ---------- */
   const DAY_NAMES = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 
@@ -316,6 +373,7 @@
     setupMenu();
     setupQuiz();
     setupLeadForm();
+    setupCalc();
     setupOpenStatus();
     // Las animaciones de aparición esperan a que el navegador esté libre.
     if ("requestIdleCallback" in window) window.requestIdleCallback(setupReveal, { timeout: 1200 });

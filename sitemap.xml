@@ -1,48 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.integrasalud.co/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://empresarialaxis.com/</loc>
+    <lastmod>2026-12-22</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.integrasalud.co/politica-de-privacidad.html</loc>
-    <lastmod>2026-10-12</lastmod>
+    <loc>https://empresarialaxis.com/politica-de-privacidad.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://www.integrasalud.co/aviso-legal.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://empresarialaxis.com/aviso-legal.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://www.integrasalud.co/medicina-prepagada.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://empresarialaxis.com/medicina-prepagada.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.integrasalud.co/planes-complementarios.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://empresarialaxis.com/planes-complementarios.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.integrasalud.co/traslado-eps.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://empresarialaxis.com/afiliacion-eps.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://empresarialaxis.com/traslado-eps.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.integrasalud.co/arl-independientes.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://empresarialaxis.com/arl-independientes.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.integrasalud.co/salud-para-empresas.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://empresarialaxis.com/salud-para-empresas.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.integrasalud.co/documentos-afiliacion.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://empresarialaxis.com/documentos-afiliacion.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>
